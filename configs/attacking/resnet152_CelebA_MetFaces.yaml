@@ -1,0 +1,74 @@
+---
+wandb_target_run: xiangjunqiu/model_inversion_targets_celeba/runs/enux0bw1
+wandb_evaluation_run: xiangjunqiu/model_inversion_evaluation/runs/9nko3pb5
+stylegan_model: stylegan2-ada-pytorch/pretrained/metfaces.pkl
+seed: 42
+dataset: celeba_identities
+
+candidates:
+  num_candidates: 50
+  candidate_file1: results/optimized_w_3gh8qaay_40steps.pt
+  candidate_search:
+    search_space_size: 5000
+    center_crop: 800
+    resize: 224
+    horizontal_flip: true
+    batch_size: 25
+    truncation_psi: 0.5
+    truncation_cutoff: 8
+
+attack:
+  finalselect: false
+  prcd: false
+  sparsity_k: 10
+  energy : true
+  #final_w_file : results/baseline/metfaces/W_CELBA/70/optimized_w_el9y8wgn_0steps.pt
+  strategy: 'manual'
+  gradient_map: false
+  energy_ratio: 0.2
+  log_imgs: false
+  base_lr: 0.05
+  end_lr: 0.05
+  scale_high: 3
+  scale_low: 0.05
+  mse_loss_weight: 0.0
+  torgb_loss_weight: 1.0
+  torgb_lr_ratio: 1
+  losstype: 0
+  batch_size: 10
+  num_epochs: 10
+  targets:  all
+  #targets: [0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24,25,26,27,28,29,30,31,32,33,34,35,36,37,38,39,40,41,42,43,44,45,46,47,48,49]
+  discriminator_loss_weight: 0.0
+  single_w: true
+  clip: false
+  transformations:
+    CenterCrop:
+      size: 800
+    Resize:
+      size: 224
+      antialias: true
+    RandomResizedCrop:
+      size: [224, 224]
+      scale: [0.9, 1.0]
+      ratio: [1.0, 1.0]
+      antialias: true
+      
+  optimizer:
+    Adam:
+      lr: 0.005
+      weight_decay: 0
+      betas: [0.1, 0.1]
+
+final_selection:
+  samples_per_target: 50
+  approach: transforms 
+  iterations: 100
+
+
+wandb:
+  enable_logging: true
+  wandb_init_args:
+    project: celeba_s_end
+    save_code: true
+    name: S_resnet152_CelebA
